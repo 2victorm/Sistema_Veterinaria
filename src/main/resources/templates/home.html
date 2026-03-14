@@ -1,0 +1,41 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Veterinaria Segura</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+<div class="page-container home-page">
+    <header class="home-header">
+        <h1 th:text="|Bienvenido a ${name}!|"></h1>
+        <p>Gestiona pacientes y citas de tu veterinaria de forma rápida y segura.</p>
+    </header>
+
+    <section class="home-actions" sec:authorize="isAnonymous()">
+        <a class="btn btn-primary" th:href="@{/login}">Iniciar sesión</a>
+    </section>
+
+    <section class="home-actions" sec:authorize="hasAnyRole('RECEPCION','ADMIN')">
+        <a class="btn btn-secondary" th:href="@{/patients}">Ver pacientes</a>
+        <a class="btn btn-primary" th:href="@{/patients/new}">Registrar paciente</a>
+    </section>
+
+    <section class="home-actions" sec:authorize="hasAnyRole('VETERINARIO','ADMIN')">
+        <a class="btn btn-secondary" th:href="@{/appointments}">Ver citas</a>
+        <a class="btn btn-primary" th:href="@{/appointments/new}">Agendar cita</a>
+    </section>
+
+<section sec:authorize="isAuthenticated()" class="welcome-auth">
+    <h2>Hola <span th:text="${username}">usuario</span>!</h2>
+    <p>Has iniciado sesión correctamente con Spring Security.</p>
+    <p><strong>Rol(es):</strong> <span th:text="${roles}">ADMIN</span></p>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</section>
+</div>
+</body>
+</html>

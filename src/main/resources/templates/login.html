@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio de sesión</title>
+    <link rel="stylesheet" type="text/css" href="/login.css">
+</head>
+<body>
+<div class="login-container">
+    <div class="login-card">
+        <h1>Ingreso al sistema veterinario</h1>
+        <p class="login-subtitle">Accede con uno de los usuarios de prueba cargados en memoria.</p>
+
+        <div class="message error" th:if="${param.error}">
+            Usuario o contraseña incorrectos.
+        </div>
+        <div class="message success" th:if="${param.logout}">
+            Has cerrado sesión correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div>
+                <label for="username">Usuario</label>
+                <input id="username" type="text" name="username" required/>
+            </div>
+            <div>
+                <label for="password">Contraseña</label>
+                <input id="password" type="password" name="password" required/>
+            </div>
+            <div>
+                <input type="submit" value="Ingresar"/>
+            </div>
+        </form>
+
+        <div class="credentials-box">
+            <h2>Usuarios disponibles</h2>
+            <ul>
+                <li><strong>recepcion</strong> / recepcion123</li>
+                <li><strong>veterinario</strong> / veterinario123</li>
+                <li><strong>admin</strong> / admin123</li>
+            </ul>
+        </div>
+
+        <a class="back-link" th:href="@{/home}">Volver al inicio</a>
+    </div>
+</div>
+</body>
+</html>
